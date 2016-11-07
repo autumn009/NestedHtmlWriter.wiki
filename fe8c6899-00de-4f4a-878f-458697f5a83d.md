@@ -9,6 +9,9 @@ This is a reference manual of NestedHtmlWriter.
 NestedHtmlWriter is a class library for generate html files by nested using statement of C#.
 
 
+Supported Environments are .NET Farmework 4.5, ASP.NET Core 1.0, Windows 8, Xamarin.Android, Xamarin.iOS, Xamarin.iOS(Classic) or above.
+
+
 To get started, see SimpleSample001 project.
 
 

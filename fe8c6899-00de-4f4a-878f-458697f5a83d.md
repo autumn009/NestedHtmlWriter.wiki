@@ -1,19 +1,100 @@
-# Welcome to the [TODO: Add project name]
+# Welcome to the NestedHtmlWriter
 
-This is a sample conceptual topic. You can use this as a starting point for adding more conceptual content to your help project.
+This is a reference manual of NestedHtmlWriter.
 
 
 
 ## Getting Started
 
-To get started, add a documentation source to the project (a Visual Studio solution, project, or assembly and XML comments file). See the **Getting Started** topics in the Sandcastle Help File Builder's help file for more information. The following default items are included in this project:
-&nbsp;<ul><li>
-_ContentLayout.content_ - Use the content layout file to manage the conceptual content in the project and define its layout in the table of contents.</li><li>
-The _.\media_ folder - Place images in this folder that you will reference from conceptual content using `medialLink` or `mediaLinkInline` elements. If you will not have any images in the file, you may remove this folder.</li><li>
-The _.\icons_ folder - This contains a default logo for the help file. You may replace it or remove it and the folder if not wanted. If removed or if you change the file name, update the **Transform Args** project properties page by removing or changing the filename in the `logoFile` transform argument. Note that unlike images referenced from conceptual topics, the logo file should have its **BuildAction** property set to `Content`.</li><li>
-The _.\Content_ folder - Use this to store your conceptual topics. You may name the files and organize them however you like. One suggestion is to lay the files out on disk as you have them in the content layout file as shown in this project but the choice is yours. Files can be added via the Solution Explorer or from within the content layout file editor. Files must appear in the content layout file in order to be compiled into the help file.</li></ul>&nbsp;
-See the **Conceptual Content** topics in the Sandcastle Help File Builder's help file for more information. See the **Sandcastle MAML Guide** for details on Microsoft Assistance Markup Language (MAML) which is used to create these topics.
+NestedHtmlWriter is a class library for generate html files by nested using statement of C#.
 
+
+To get started, see SimpleSample001 project.
+
+
+**C#**<br />
+``` C#
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.IO;
+using System.Diagnostics;
+using NestedHtmlWriter;
+
+namespace SimpleSample001
+{
+class Program
+{
+static void Main(string[] args)
+{
+const string title = "SimpleSample001 for NestedHtmlWriter";
+const string filename = "test.html";
+using (var writer = new StreamWriter(filename))
+{
+// example for quick create document
+using (var doc = new NhQuickDocument(writer, title, null, null, "us-en", NhDocumentType.Html5))
+{
+// example for h1 element
+doc.B.WriteHxText(1, title);
+// exaple for p erelemnt
+doc.B.WritePText("Hello NestedHtmlWriter World");
+// example for table element
+using (var table = doc.B.CreateTable())
+{
+using (var tr = table.CreateTr())
+{
+using (var th = tr.CreateThInline())
+{
+// example for simple text
+th.WriteText("NestedHtmlWriter");
+}
+using (var th = tr.CreateThInline())
+{
+th.WriteText(" in github");
+}
+}
+using (var tr = table.CreateTr())
+{
+// example for two type of strong text
+using (var td = tr.CreateTdInline())
+{
+td.WriteRawString("%lt;strong>BOLD STYLE%lt;/strong>");
+}
+using (var td = tr.CreateTdInline())
+{
+using (var strong = td.CreateStrong())
+{
+strong.WriteText("BOLD STYLE");
+}
+}
+}
+using (var tr = table.CreateTr())
+{
+// example for two type of hyper-linked text
+using (var td = tr.CreateTdInline())
+{
+using (var a = td.CreateA())
+{
+a.WriteAttribute("href", "https://github.com/autumn009/NestedHtmlWriter");
+a.WriteText("Let's Go!");
+}
+}
+using (var td = tr.CreateTdInline())
+{
+td.WriteAText("https://github.com/autumn009/NestedHtmlWriter",
+"Let's Go!");
+}
+}
+}
+}
+}
+Process.Start(filename);
+}
+}
+}
+```
 
 
 ## See Also
